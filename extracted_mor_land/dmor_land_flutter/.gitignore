@@ -1,0 +1,32 @@
+# Flutter/Dart cache files
+*.dart.js
+*.dart.d
+.dart_tool/
+/build/
+
+# Flutter build output
+/.flutter-plugins
+/.flutter-plugins-dependencies
+/gradle/app
+/**/build/
+/build/
+
+# The .dart_tool directory contains build generated files.
+.dart_tool/
+
+# Package lock file
+pubspec.lock
+
+# Force use of the Flutter SDK
+# https://flutter.dev/docs/get-started/install
+FlutterSDK
+
+# IDE specific files
+/.idea/
+/.vscode/
+
+# Android studio specific files
+/.gradle/
+
+# Environment variables
+.env

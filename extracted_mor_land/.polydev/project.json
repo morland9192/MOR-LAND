@@ -1,0 +1,10 @@
+{
+  "templateId": "empty",
+  "devServerCommand": "morland9192",
+  "scripts": {
+    "dev": "morland9192"
+  },
+  "agent": {
+    "profile": "heavy"
+  }
+}

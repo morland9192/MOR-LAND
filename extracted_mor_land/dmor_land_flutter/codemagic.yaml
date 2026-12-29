@@ -1,0 +1,44 @@
+version: 2.1
+workflows:
+  dmor-land-control-android:
+    type: flutter
+    platforms:
+      - android
+    steps:
+      - checkout
+      - run:
+          name: Set up Flutter
+          script: |
+            export PATH="$PATH:$HOME/flutter/bin"
+            flutter pub get
+      - run:
+          name: Format code
+          script: |
+            export PATH="$PATH:$HOME/flutter/bin"
+            dart format --set-exit-if-changed .
+      - run:
+          name: Analyze code
+          script: |
+            export PATH="$PATH:$HOME/flutter/bin"
+            flutter analyze
+      - run:
+          name: Run tests
+          script: |
+            export PATH="$PATH:$HOME/flutter/bin"
+            flutter test
+      - run:
+          name: Build APK Debug
+          script: |
+            export PATH="$PATH:$HOME/flutter/bin"
+            flutter build apk --debug
+      - store_artifacts:
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          name: app-debug.apk
+      - run:
+          name: Build APK Release
+          script: |
+            export PATH="$PATH:$HOME/flutter/bin"
+            flutter build apk --release
+      - store_artifacts:
+          path: build/app/outputs/flutter-apk/app-release.apk
+          name: app-release.apk

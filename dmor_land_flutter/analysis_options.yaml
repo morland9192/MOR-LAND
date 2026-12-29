@@ -1,0 +1,9 @@
+include: package:flutter_lints/flutter_lints.dart
+
+linter:
+  rules:
+    - avoid_print
+    - prefer_const_constructors
+    - prefer_is_empty
+    - sort_child_properties_last
+    - use_build_context_synchronously

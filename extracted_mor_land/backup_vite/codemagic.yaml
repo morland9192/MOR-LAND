@@ -1,0 +1,34 @@
+version: 2.1
+name: dmor-land-control
+description: DMOR LAND CONTROL — Flutter workflow for Codemagic
+workflows:
+  dmor-land-control-android:
+    type: flutter
+    platforms:
+      - android
+    steps:
+      - checkout
+      - run:
+          name: Install Flutter
+          script: |
+            cd $HOME
+            git clone https://github.com/flutter/flutter.git -b stable
+            export PATH=$PATH:$HOME/flutter/bin
+      - run:
+          name: flutter pub get
+          script: flutter pub get
+      - run:
+          name: dart format check
+          script: dart format --set-exit-if-changed .
+      - run:
+          name: flutter analyze
+          script: flutter analyze
+      - run:
+          name: flutter test
+          script: flutter test
+      - run:
+          name: Build debug APK
+          script: flutter build apk --debug
+      - store_artifacts:
+          path: app/build/outputs/apk/debug/app-debug.apk
+          name: app-debug.apk

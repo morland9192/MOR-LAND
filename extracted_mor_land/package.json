@@ -1,0 +1,21 @@
+<<<<<<< LOCAL (Your changes)
+{
+  "name": "dmor-land",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --configLoader native",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.0"
+  },
+  "devDependencies": {
+    "vite": "^7.1.0"
+  }
+}
+=======
+
+>>>>>>> REMOTE (Changes from GitHub)
