@@ -1,0 +1,30 @@
+version: 0.2
+
+jobs:
+  build:
+    steps:
+      - checkout
+      - run: npm install
+      - run: npm run build
+    triggers:
+      - push
+      - pull_request
+
+  test:
+    steps:
+      - checkout
+      - run: npm install
+      - run: npm test
+    triggers:
+      - push
+      - pull_request
+
+  deploy:
+    steps:
+      - checkout
+      - run: npm install
+      - run: npm run build
+      - run: cp -r build/ /path/to/deployment/server/
+    triggers:
+      - push
+      - pull_request
